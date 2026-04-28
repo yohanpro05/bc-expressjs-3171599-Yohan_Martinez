@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: express-api-yohan
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./${WEEK_FOLDER}/3-proyecto/starter:/app
+      - /app/node_modules
+    env_file:
+      - ./${WEEK_FOLDER}/3-proyecto/starter/.env
