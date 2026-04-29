@@ -1,4 +1,3 @@
-// src/store.ts
 import type { Item, CreateItemDto, UpdateItemDto } from './types.js';
 
 let items: Item[] = [

@@ -1,4 +1,3 @@
-// src/routes/items.routes.ts
 import { Router, Request, Response } from 'express';
 import * as store from '../store.js';
 
