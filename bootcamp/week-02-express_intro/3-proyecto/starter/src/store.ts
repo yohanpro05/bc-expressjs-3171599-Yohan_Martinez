@@ -1,43 +1,59 @@
+// src/store.ts
 import type { Item, CreateItemDto, UpdateItemDto } from './types.js';
 
-// Store en memoria — simula una base de datos sin persistencia
-// Los datos se pierden al reiniciar el servidor (se usará BD a partir de week-05)
-const items: Item[] = [];
-let nextId = 1;
+let items: Item[] = [
+  {
+    id: 1,
+    name: 'Martillo 16oz',
+    description: 'Martillo de carpintero con mango de fibra de vidrio',
+    price: 35000,
+    stock: 20,
+    categoryId: 'herramientas',
+  },
+  {
+    id: 2,
+    name: 'Tornillo 3/8" x 2"',
+    description: 'Tornillo hexagonal galvanizado, caja x50',
+    price: 12000,
+    stock: 150,
+    categoryId: 'tornilleria',
+  },
+  {
+    id: 3,
+    name: 'Llave inglesa 12"',
+    description: 'Llave ajustable de acero cromo-vanadio',
+    price: 48000,
+    stock: 10,
+    categoryId: 'herramientas',
+  },
+];
 
-// TODO: Implementar getAll
-// Debe retornar todos los ítems del array
+let nextId = items.length + 1;
+
 export function getAll(): Item[] {
-  // TODO: retornar el array de items
-  return [];
+  return items;
 }
 
-// TODO: Implementar getById
-// Debe retornar el ítem con el id dado, o undefined si no existe
 export function getById(id: number): Item | undefined {
-  // TODO: buscar y retornar el ítem
-  return undefined;
+  return items.find((item) => item.id === id);
 }
 
-// TODO: Implementar create
-// Debe crear un nuevo ítem con un id autoincremental y retornarlo
 export function create(data: CreateItemDto): Item {
-  // TODO: crear, guardar y retornar el nuevo ítem
-  // Pista: usa nextId++ para generar el id
   const newItem: Item = { id: nextId++, ...data };
+  items.push(newItem);
   return newItem;
 }
 
-// TODO: Implementar update
-// Debe actualizar el ítem con el id dado y retornarlo, o undefined si no existe
 export function update(id: number, data: UpdateItemDto): Item | undefined {
-  // TODO: buscar el ítem, actualizar sus campos y retornarlo
-  return undefined;
+  const index = items.findIndex((item) => item.id === id);
+  if (index === -1) return undefined;
+  items[index] = { ...items[index], ...data };
+  return items[index];
 }
 
-// TODO: Implementar remove
-// Debe eliminar el ítem con el id dado y retornar true, o false si no existe
 export function remove(id: number): boolean {
-  // TODO: buscar y eliminar el ítem, retornar éxito
-  return false;
+  const index = items.findIndex((item) => item.id === id);
+  if (index === -1) return false;
+  items.splice(index, 1);
+  return true;
 }

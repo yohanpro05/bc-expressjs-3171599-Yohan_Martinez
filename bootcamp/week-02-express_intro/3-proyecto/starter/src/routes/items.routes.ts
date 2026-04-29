@@ -1,45 +1,43 @@
-import { Router } from 'express';
+// src/routes/items.routes.ts
+import { Router, Request, Response } from 'express';
 import * as store from '../store.js';
-import type { CreateItemDto, UpdateItemDto } from '../types.js';
 
 export const itemsRouter = Router();
 
-// GET /items — Listar todos los recursos
-// TODO: Implementar usando store.getAll()
-// Status: 200
-itemsRouter.get('/', (_req, res) => {
-  // TODO: retornar todos los ítems
-  res.json([]);
+// GET /items — Listar todos
+itemsRouter.get('/', (_req: Request, res: Response) => {
+  res.json(store.getAll());
 });
 
-// GET /items/:id — Obtener recurso por ID
-// TODO: Implementar usando store.getById(id)
-// Status: 200 si existe | 404 si no existe
-itemsRouter.get('/:id', (req, res) => {
-  // TODO: obtener el ítem y manejar 404
-  res.status(404).json({ error: 'Not implemented' });
+// GET /items/:id — Obtener uno
+itemsRouter.get('/:id', (req: Request, res: Response) => {
+  const product = store.getById(Number(req.params.id));
+  if (!product) {
+    return res.status(404).json({ error: 'Producto no encontrado' });
+  }
+  res.json(product);
 });
 
-// POST /items — Crear nuevo recurso
-// TODO: Implementar usando store.create(dto)
-// Status: 201 con el recurso creado
-itemsRouter.post('/', (req, res) => {
-  // TODO: crear el ítem y retornar 201
-  res.status(501).json({ error: 'Not implemented' });
+// POST /items — Crear
+itemsRouter.post('/', (req: Request, res: Response) => {
+  const newProduct = store.create(req.body);
+  res.status(201).json(newProduct);
 });
 
-// PUT /items/:id — Actualizar recurso completo
-// TODO: Implementar usando store.update(id, dto)
-// Status: 200 con el recurso actualizado | 404 si no existe
-itemsRouter.put('/:id', (req, res) => {
-  // TODO: actualizar el ítem y manejar 404
-  res.status(501).json({ error: 'Not implemented' });
+// PUT /items/:id — Actualizar
+itemsRouter.put('/:id', (req: Request, res: Response) => {
+  const updated = store.update(Number(req.params.id), req.body);
+  if (!updated) {
+    return res.status(404).json({ error: 'No se pudo actualizar: producto no encontrado' });
+  }
+  res.json(updated);
 });
 
-// DELETE /items/:id — Eliminar recurso
-// TODO: Implementar usando store.remove(id)
-// Status: 204 sin body | 404 si no existe
-itemsRouter.delete('/:id', (req, res) => {
-  // TODO: eliminar el ítem, retornar 204 o 404
-  res.status(501).json({ error: 'Not implemented' });
+// DELETE /items/:id — Eliminar
+itemsRouter.delete('/:id', (req: Request, res: Response) => {
+  const deleted = store.remove(Number(req.params.id));
+  if (!deleted) {
+    return res.status(404).json({ error: 'No se pudo eliminar: producto no encontrado' });
+  }
+  res.status(204).send();
 });
