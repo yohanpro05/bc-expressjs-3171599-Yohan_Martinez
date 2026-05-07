@@ -7,19 +7,22 @@
 // Agrega o quita campos según las características de tu dominio.
 
 // TODO: Renombra Item y ajusta los campos a tu dominio asignado
-export interface Item {
-  id: number;
-  name: string;        // Renombra o elimina según tu dominio
-  description: string; // Ej: price, dosage, plan, genre...
-  active: boolean;     // Ej: available, inStock, published...
+export interface Product {
+ id: number;
+  name: string;        
+  description: string; 
+  price: number;       
+  stock: number;       
+  category: string;    
+  active: boolean;     // Indica si el producto está descatalogado o no
   createdAt: string;
 }
 
 // DTO para crear — sin campos auto-generados
-export type CreateItemDto = Omit<Item, 'id' | 'createdAt'>;
+export type CreateProductDto = Omit<Product, 'id' | 'createdAt'>;
 
 // DTO para actualizar — todos los campos opcionales
-export type UpdateItemDto = Partial<CreateItemDto>;
+export type UpdateProductDto = Partial<CreateProductDto>;
 
 // Contratos de respuesta (no cambiar nombres — son genéricos)
 export interface SingleResponse<T> {
