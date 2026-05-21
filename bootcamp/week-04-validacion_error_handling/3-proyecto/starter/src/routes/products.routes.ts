@@ -2,7 +2,7 @@
 // ROUTES — registrar los 5 endpoints del recurso
 // ============================================
 import { Router } from 'express';
-import * as controller from '../controllers/items.controller';
+import * as controller from '../controllers/products.controller';
 
 const router = Router();
 

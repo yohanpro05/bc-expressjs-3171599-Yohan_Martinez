@@ -1,19 +1,19 @@
 // ============================================
-// TYPES — adapta Item al recurso de tu dominio
-// Ejemplo: Book, Medicine, Member, Dish, etc.
+// TYPES — Dominio: Ferretería (Products)
 // ============================================
 
-// TODO: renombra Item y sus campos al recurso de tu dominio asignado
-export interface Item {
+export interface Product {
   id: number;
-  name: string;       // Renombra según tu dominio (title, medicationName, etc.)
-  description: string; // Puedes cambiar este campo por otros relevantes
+  name: string;       
+  description: string; 
   price: number;
   stock: number;
-  createdAt: Date;
+  category: 'herramientas' | 'pinturas' | 'electricidad' | 'plomeria';
+  active: boolean;
+  createdAt: string; // Almacenado como ISOString para consistencia
 }
 
-// Tipos de respuesta genéricos — no necesitan cambio
+// Tipos de respuesta genéricos 
 export interface SingleResponse<T> {
   data: T;
 }

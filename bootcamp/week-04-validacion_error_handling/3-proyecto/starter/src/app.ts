@@ -1,38 +1,30 @@
 // ============================================
 // APP — configuración de Express
-// Registra middlewares, rutas y manejo de errores
-// en el ORDEN CORRECTO.
 // ============================================
 import express from 'express';
-import { morganMiddleware } from './config/logger';
-import itemsRouter from './routes/items.routes';
-import { notFound } from './middlewares/notFound';
-import { errorHandler } from './middlewares/errorHandler';
+import { morganMiddleware } from './config/logger.js';
+import productsRouter from './routes/products.routes.js';
+import { notFound } from './middlewares/notFound.js';
+import { errorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
 
-// TODO: 1. Registrar middlewares generales
-//   app.use(express.json());
-//   app.use(morganMiddleware);
+// 1. Registrar middlewares generales de infraestructura
 app.use(express.json());
 app.use(morganMiddleware);
 
-// Health check — no requiere cambios
+// Monitoreo básico
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-// TODO: 2. Registrar rutas del dominio
-//   app.use('/api/v1/items', itemsRouter);
-//   (cambia 'items' por el nombre del recurso de tu dominio)
-app.use('/api/v1/items', itemsRouter);
+// 2. Enrutamiento del dominio adaptado
+app.use('/api/v1/products', productsRouter);
 
-// TODO: 3. Registrar notFound DESPUÉS de todas las rutas
-//   app.use(notFound);
+// 3. Interceptor Fallback de Rutas Inexistentes (404)
 app.use(notFound);
 
-// TODO: 4. Registrar errorHandler como ÚLTIMO middleware (4 params)
-//   app.use(errorHandler);
+// 4. Capturador central y terminal de excepciones (Error Handler)
 app.use(errorHandler);
 
 export default app;
