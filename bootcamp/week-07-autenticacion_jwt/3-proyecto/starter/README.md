@@ -154,28 +154,26 @@ pnpm dev
 ## Screenshots
 
 ### Autenticación
-| # | Screenshot | Descripción |
-|---|-----------|-------------|
-| 1 | `screenshots/auth-register.png` | POST register → 201 |
-| 2 | `screenshots/auth-login.png` | POST login → 200 (cookies en respuesta) |
-| 3 | `screenshots/auth-me.png` | GET /me → 200 con datos del usuario |
-| 4 | `screenshots/auth-refresh.png` | POST /refresh → 200 (nuevas cookies) |
-| 5 | `screenshots/auth-logout.png` | POST /logout → 200 |
+![POST register](screenshots/01-auth-register.png)
+![POST login](screenshots/02-auth-login.png)
+![GET /me](screenshots/03-auth-me.png)
+![POST refresh](screenshots/04-auth-refresh.png)
+![POST logout](screenshots/05-auth-logout.png)
 
 ### Productos (CRUD)
-| # | Screenshot | Descripción |
-|---|-----------|-------------|
-| 6 | `screenshots/products-get-all.png` | GET productos → 200 |
-| 7 | `screenshots/products-get-by-id.png` | GET producto by id → 200 |
-| 8 | `screenshots/products-post-201.png` | POST crear producto → 201 |
-| 9 | `screenshots/products-patch-200.png` | PATCH actualizar producto → 200 |
-| 10 | `screenshots/products-delete-204.png` | DELETE producto → 204 |
+![GET sin token → 401](screenshots/06-products-401.png)
+![GET listar productos](screenshots/07-products-get-all.png)
+![POST crear producto](screenshots/08-products-post-201.png)
+![GET producto por ID](screenshots/09-products-get-by-id.png)
+![PATCH actualizar producto](screenshots/10-products-patch-200.png)
+![DELETE producto](screenshots/11-products-delete-204.png)
 
-### Errores
-| # | Screenshot | Descripción |
-|---|-----------|-------------|
-| 11 | `screenshots/error-401-no-token.png` | GET productos sin cookie → 401 |
-| 12 | `screenshots/error-409-duplicate.png` | POST producto con SKU duplicado → 409 |
-| 13 | `screenshots/error-400-validation.png` | POST producto con datos inválidos → 400 |
-| 14 | `screenshots/error-404-not-found.png` | GET / DELETE producto inexistente → 404 |
-| 15 | `screenshots/error-401-after-logout.png` | POST /refresh después de logout → 401 |
+### Errores (pendientes)
+Toma estos 4 screenshots con Thunder Client:
+
+| Screenshot | Request | Respuesta esperada |
+|-----------|---------|-------------------|
+| `12-error-400.png` | `POST /api/v1/products` con body `{"name":"","price":-1}` | 400 con errores de validación |
+| `13-error-409.png` | `POST /api/v1/products` con body `{"name":"Test","price":10,"stock":5,"sku":"FER-HM-001","category":"Test"}` (SKU ya existe) | 409 "El SKU ya existe" |
+| `14-error-404.png` | `GET /api/v1/products/000000000000000000000000` | 404 |
+| `15-error-401-after-logout.png` | Login → Logout → `POST /api/v1/auth/refresh` | 401 |
