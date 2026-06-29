@@ -9,7 +9,7 @@ export async function findAll(): Promise<IProduct[]> {
 
 export async function findById(id: string): Promise<IProduct | null> {
   try {
-    return ProductModel.findById(id);
+    return await ProductModel.findById(id);
   } catch (err) {
     if (err instanceof mongoose.Error.CastError) {
       throw new AppError(400, 'ID de producto inválido');
@@ -20,7 +20,7 @@ export async function findById(id: string): Promise<IProduct | null> {
 
 export async function create(data: CreateProductDto & { createdBy: string }): Promise<IProduct> {
   try {
-    return ProductModel.create(data);
+    return await ProductModel.create(data);
   } catch (err) {
     if (isMongoError11000(err)) {
       throw new AppError(409, 'El SKU ya existe');
@@ -31,7 +31,7 @@ export async function create(data: CreateProductDto & { createdBy: string }): Pr
 
 export async function updateById(id: string, data: UpdateProductDto): Promise<IProduct | null> {
   try {
-    return ProductModel.findByIdAndUpdate(id, data, { returnDocument: 'after', runValidators: true });
+    return await ProductModel.findByIdAndUpdate(id, data, { returnDocument: 'after', runValidators: true });
   } catch (err) {
     if (err instanceof mongoose.Error.CastError) {
       throw new AppError(400, 'ID de producto inválido');
