@@ -168,12 +168,8 @@ pnpm dev
 ![PATCH actualizar producto](screenshots/10-products-patch-200.png)
 ![DELETE producto](screenshots/11-products-delete-204.png)
 
-### Errores (pendientes)
-Toma estos 4 screenshots con Thunder Client:
-
-| Screenshot | Request | Respuesta esperada |
-|-----------|---------|-------------------|
-| `12-error-400.png` | `POST /api/v1/products` con body `{"name":"","price":-1}` | 400 con errores de validación |
-| `13-error-409.png` | `POST /api/v1/products` con body `{"name":"Test","price":10,"stock":5,"sku":"FER-HM-001","category":"Test"}` (SKU ya existe) | 409 "El SKU ya existe" |
-| `14-error-404.png` | `GET /api/v1/products/000000000000000000000000` | 404 |
-| `15-error-401-after-logout.png` | Login → Logout → `POST /api/v1/auth/refresh` | 401 |
+### Errores
+![POST bad data → 400](screenshots/12-error-400.png)
+![POST duplicate SKU → 409](screenshots/13-error-409.png)
+![GET not found → 404](screenshots/14-error-404.png)
+![POST refresh after logout → 401](screenshots/15-error-401-after-logout.png)
