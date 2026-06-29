@@ -133,4 +133,16 @@ pnpm dev
 
 ## Screenshots
 
-> *(Pendiente — agregar capturas de Thunder Client/Postman con los 5 endpoints y errores controlados)*
+### Categorías
+![GET listar categorías](screenshots/01-categories-get-all.png)
+![GET categoría por id](screenshots/02-categories-get-by-id.png)
+![POST crear categoría](screenshots/03-categories-post-201.png)
+![POST crear categoría duplicada](screenshots/04-categories-post-409.png)
+
+### Productos
+![GET listar productos paginado](screenshots/05-products-get-all-paginated.png)
+![GET producto por id con populate](screenshots/06-products-get-by-id.png)
+![POST crear producto](screenshots/07-products-post-201.png)
+![POST producto SKU duplicado](screenshots/08-products-post-409.png)
+![GET producto id inválido](screenshots/09-products-get-400.png)
+![DELETE producto](screenshots/10-products-delete-204.png)
