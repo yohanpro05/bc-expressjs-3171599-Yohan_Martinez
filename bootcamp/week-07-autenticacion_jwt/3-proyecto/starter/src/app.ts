@@ -1,7 +1,7 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import authRouter from './routes/auth.routes';
-import resourceRouter from './routes/resource.routes';
+import resourceRouter from './routes/products.routes';
 import { errorHandler } from './middlewares/errorHandler';
 import { notFound } from './middlewares/notFound';
 
@@ -18,7 +18,7 @@ app.use('/api/v1/auth', authRouter);
 //   app.use('/api/v1/books', resourceRouter);
 //   app.use('/api/v1/medications', resourceRouter);
 //   app.use('/api/v1/members', resourceRouter);
-app.use('/api/v1/resources', resourceRouter);
+app.use('/api/v1/products', resourceRouter);
 
 // Middlewares de errores (siempre al final)
 app.use(notFound);
