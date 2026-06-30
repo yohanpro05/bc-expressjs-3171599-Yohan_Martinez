@@ -1,3 +1,4 @@
+import cors from 'cors';
 import express from 'express';
 import categoriesRouter from './routes/categories.routes';
 import productsRouter from './routes/products.routes';
@@ -6,6 +7,7 @@ import { notFound } from './middlewares/notFound';
 
 export const app = express();
 
+app.use(cors());
 app.use(express.json());
 
 app.get('/health', (_req, res) => {
